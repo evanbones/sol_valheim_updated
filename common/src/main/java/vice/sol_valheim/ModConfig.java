@@ -94,7 +94,7 @@ public class ModConfig extends PartitioningSerializer.GlobalData {
         @ConfigEntry.Gui.Tooltip() @Comment("Default time in seconds that food should last per saturation level")
         public int defaultTimer = 180;
 
-        @ConfigEntry.Gui.Tooltip() @Comment("Speed at which regeneration should occur")
+        @ConfigEntry.Gui.Tooltip() @Comment("Base speed at which regeneration should occur as hp/second. Food added on top of this.")
         public float regenSpeedModifier = 1f;
 
         @ConfigEntry.Gui.Tooltip() @Comment("Time in ticks that regeneration should wait after taking damage")
@@ -129,9 +129,9 @@ public class ModConfig extends PartitioningSerializer.GlobalData {
 
         @ConfigEntry.Gui.Tooltip(count = 5) @Comment("""
             Food nutrition and effect overrides (Auto Generated if Empty)
-            - nutrition: Affects Heart Gain & Health Regen
+            - nutrition: Affects Heart Gain & Base Health Regen
             - saturationModifier: Affects Food Duration & Player Speed
-            - healthRegenModifier: Multiplies health regen speed
+            - healthRegenModifier: Multiplies base health regen speed. Regen from a piece of food is clamped [0.25f to 2.0f] heal/s.
             - extraEffects: Extra effects provided by eating the food. Format: { String ID, float duration, int amplifier }
         """)
         public Map<String, FoodConfig> foodConfigs = new HashMap<>();
