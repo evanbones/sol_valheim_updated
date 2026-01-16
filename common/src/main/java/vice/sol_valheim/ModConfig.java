@@ -39,6 +39,10 @@ public class ModConfig extends PartitioningSerializer.GlobalData {
                     ? new FoodProperties.Builder().nutrition(10).saturationMod(0.7f).build()
                     : SOLValheim.getter.get(stack);
 
+            if (!isDrink && food == null) {
+                return null;
+            }
+
             if (isDrink) {
                 if (registry.contains("potion")) {
                     food = new FoodProperties.Builder().nutrition(4).saturationMod(0.75f).build();
